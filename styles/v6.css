@@ -1,0 +1,120 @@
+/* ============================================================
+   R8T · v6.css — Competencia v6. Se apoya en v3.css (wizard) y v5.css
+   (grupos, ranking). Acá sólo lo nuevo (prefijo v6-): etiquetas tipo
+   Real Trends, resumen del grupo, "qué te deja ahí", "¿y si…?",
+   precio para el top 3 y la confirmación de precio automático.
+   ============================================================ */
+
+/* Nota chica (atraso de datos, valores de ejemplo) */
+.v6-fine { display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; color: var(--rt-gray-400); margin: 10px 0 0; line-height: 1.45; }
+.v6-fine svg { width: 14px; height: 14px; flex: none; margin-top: 2px; }
+.v6-opt { font-weight: 600; color: var(--rt-gray-400); font-size: 12px; margin-left: 4px; }
+
+/* Etiquetas como las de la tabla de "Seguir publicaciones" */
+.v6-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.v6-tag { font-style: normal; display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--rt-gray); background: #f0f2f7; border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+.v6-tag svg { width: 12px; height: 12px; }
+.v6-tag--ok { color: var(--ok); background: var(--ok-050); }
+.v6-tag--full { color: #0d5c4a; background: var(--rt-teal-050); }
+.v6-tag--cat { color: var(--rt-blue); background: var(--rt-blue-050); }
+.v6-tag--muted { color: var(--rt-gray-400); background: transparent; border: 1px dashed var(--rt-line); }
+.pick__main .pick__meta { white-space: normal; }
+
+/* Paso 2: período + resumen del grupo */
+.v6-period { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--rt-gray); }
+.v6-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 8px; }
+.v6-kpi { background: var(--rt-surface-2); border: 1px solid var(--rt-line-soft); border-radius: 9px; padding: 8px 10px; min-width: 0; }
+.v6-kpi__k { font-size: 11px; font-weight: 700; color: var(--rt-gray-400); }
+.v6-kpi__v { font-size: 15px; font-weight: 900; color: var(--rt-ink); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v6-dist { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--rt-gray); margin: 0 2px 8px; }
+.v6-share b { color: var(--rt-ink); }
+.v6-member__main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.v6-member__main .v5-member__t { flex: none; }
+.v6-member__m { font-size: 11.5px; color: var(--rt-gray-400); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Paso 4: tarjetas */
+.v6-card { margin-top: 16px; background: var(--rt-surface); border: 1.5px solid var(--rt-line); border-radius: var(--r-card); padding: 16px; }
+.v6-card__h { font-weight: 800; font-size: 15px; color: var(--rt-ink); margin-bottom: 10px; }
+.v6-card__sub { display: block; font-weight: 600; font-size: 13px; color: var(--rt-gray); margin-top: 2px; }
+.v6-p { margin: 0; font-size: 14px; color: var(--rt-ink); line-height: 1.5; }
+
+/* Qué te deja en ese puesto */
+.v6-why { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rt-line-soft); }
+.v6-why:first-child { border-top: none; padding-top: 2px; }
+.v6-why__ic { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: #eef1f6; color: var(--rt-gray); }
+.v6-why__ic svg { width: 18px; height: 18px; }
+.v6-why__main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.v6-why__k { font-weight: 800; font-size: 14px; }
+.v6-why__d { font-size: 12.5px; color: var(--rt-gray); margin-top: 1px; }
+.v6-why__d b { color: var(--rt-ink); }
+.v6-why__t { font-size: 12.5px; color: var(--rt-gray-400); }
+.v6-pill { flex: none; font-size: 11.5px; font-weight: 800; border-radius: var(--r-pill); padding: 3px 10px; white-space: nowrap; }
+.v6-pill--fav { color: var(--ok); background: var(--ok-050); }
+.v6-pill--con { color: #b42318; background: var(--danger-050); }
+.v6-pill--eq { color: var(--rt-gray); background: #f0f2f7; }
+
+/* ¿Y si…? */
+.v6-whatif { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.v6-wi { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.v6-wi__k { font-size: 13px; font-weight: 700; color: var(--rt-ink); }
+.v6-wi--sw { flex-direction: row; align-items: center; justify-content: space-between; border: 1px solid var(--rt-line-soft); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.v6-wi--sw .switch { margin-top: 0; }
+.v6-step { display: flex; gap: 6px; align-items: center; }
+.v6-step .money-wrap { flex: 1; min-width: 0; }
+.v6-step .input { padding-top: 9px; padding-bottom: 9px; }
+.v6-step button { flex: none; width: 38px; height: 40px; border-radius: 10px; border: 1.5px solid var(--rt-line); background: #fff; font-size: 18px; font-weight: 800; color: var(--rt-gray); }
+.v6-step button:hover { border-color: var(--rt-blue); color: var(--rt-blue); }
+#cuotasSeg { display: flex; }
+#cuotasSeg button { flex: 1; padding: 8px 6px; }
+@media (max-width: 620px) { .v6-whatif { grid-template-columns: 1fr; } }
+
+/* Precio para el top 3 */
+.v6-top3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.v6-top3 .mpguide__btn { margin-top: 0; }
+.v6-top3__k { font-size: 12px; font-weight: 800; color: var(--rt-gray-400); text-transform: uppercase; letter-spacing: .05em; }
+.v6-top3__v { font-size: 24px; font-weight: 900; color: var(--rt-ink); }
+.v6-top3__d { font-size: 12.5px; color: var(--rt-gray); }
+.v6-costask { margin-top: 12px; }
+.v6-costask label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.v6-costask .money-wrap { max-width: 240px; }
+.v6-verdict { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; border-radius: 11px; padding: 11px 13px; font-size: 13.5px; line-height: 1.45; }
+.v6-verdict svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.v6-verdict--fav { background: var(--ok-050); color: #11602f; }
+.v6-verdict--con { background: var(--danger-050); color: #8f1d14; }
+.v6-verdict--eq { background: var(--warn-050); color: #7a4b00; }
+
+/* Precio automático */
+.v6-auto { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rt-line-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.v6-auto__t { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--rt-gray); flex: 1 1 240px; }
+.v6-auto__t b { color: var(--rt-ink); }
+.v6-auto__t svg { width: 17px; height: 17px; color: var(--rt-blue); flex: none; margin-top: 1px; }
+.v6-auto .btn { max-width: 100%; white-space: normal; text-align: left; }
+.v6-auto .btn svg { width: 15px; height: 15px; flex: none; }
+@media (max-width: 480px) {
+  .v6-auto .btn { width: 100%; justify-content: center; text-align: center; }
+  .v6-why__ic { display: none; }
+  .v6-card { padding: 14px; }
+  .v5-rankwrap .pick { gap: 9px; padding: 11px 10px; }
+  .v5-rankwrap .pick__thumb { display: none; }
+  .v5-rankwrap .pick__name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
+.v6-auto__off { font-size: 13px; font-weight: 700; color: var(--rt-gray-400); }
+
+/* app.css también define .modal (tarjeta de 520px): acá es la capa de pantalla completa de v3 */
+#autoModal { max-width: none; max-height: none; background: transparent; border-radius: 0; box-shadow: none; overflow: auto; }
+.v6-modal { max-width: 460px; text-align: left; }
+.v6-modal__h { display: flex; gap: 12px; align-items: flex-start; }
+.v6-modal__ic { flex: none; width: 42px; height: 42px; border-radius: 11px; background: var(--rt-blue-050); color: var(--rt-blue); display: grid; place-items: center; }
+.v6-modal__ic svg { width: 22px; height: 22px; }
+.v6-modal__sub { font-size: 13.5px; color: var(--rt-gray); margin-top: 3px; }
+.v6-rule { margin-top: 16px; border: 1px solid var(--rt-line); border-radius: 12px; padding: 4px 14px; }
+.v6-rule__row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rt-line-soft); font-size: 13.5px; }
+.v6-rule__row:first-child { border-top: none; }
+.v6-rule__row > span { color: var(--rt-gray); font-weight: 600; flex: none; }
+.v6-rule__row b { text-align: right; min-width: 0; color: var(--rt-ink); overflow-wrap: anywhere; }
+.v6-rule__row small { display: block; font-weight: 600; font-size: 11.5px; color: var(--rt-gray-400); }
+.v6-rule__row--col { flex-direction: column; align-items: stretch; gap: 8px; }
+.v6-rule__row--col .seg { display: flex; }
+.v6-rule__row--col .seg button { flex: 1; }
+.v6-rule__today { display: flex; gap: 8px; align-items: flex-start; margin: 4px -14px -4px; padding: 11px 14px; background: var(--rt-blue-050); border-radius: 0 0 11px 11px; font-size: 13px; color: var(--rt-ink); line-height: 1.45; }
+.v6-rule__today svg { width: 16px; height: 16px; flex: none; color: var(--rt-blue); margin-top: 1px; }
