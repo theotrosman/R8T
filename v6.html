@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competencia · Grupos — Real Trends</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Seguí publicaciones de tu competencia, miralas agrupadas con sus ventas y fijate dónde quedaría tu publicación y a qué precio te conviene. Una función de Real Trends.">
+  <meta name="theme-color" content="#0065F3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Real Trends">
+  <meta property="og:title" content="Competencia · Grupos — Real Trends">
+  <meta property="og:description" content="Seguí a tu competencia, agrupala y fijate en qué puesto quedarías y con cuánto margen.">
+  <meta property="og:image" content="https://r8-t.vercel.app/assets/og.svg">
+  <meta property="og:url" content="https://r8-t.vercel.app/v6.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="styles/theme.css?v=14">
+  <link rel="stylesheet" href="styles/app.css?v=14">
+  <link rel="stylesheet" href="styles/v3.css?v=3">
+  <link rel="stylesheet" href="styles/v5.css?v=4">
+  <link rel="stylesheet" href="styles/v6.css?v=1">
+</head>
+<body>
+<div class="app app--v3">
+
+  <nav class="rail">
+    <div class="rail__logo" title="Real Trends"><img src="assets/logo-realtrends.svg" alt="Real Trends"></div>
+    <button class="rail__item" title="Inicio" data-ic="home"></button>
+    <button class="rail__item is-active" title="Competencia" data-ic="competencia"></button>
+    <button class="rail__item" title="Mercado" data-ic="chart"></button>
+    <button class="rail__item" title="Rentabilidad" data-ic="coins"></button>
+    <div class="rail__spacer"></div>
+    <button class="rail__item" title="Ayuda" data-ic="info"></button>
+    <div class="rail__avatar" title="Mi cuenta">TR</div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <span class="topbar__logo"><img src="assets/logo-realtrends.svg" alt="Real Trends"></span>
+      <span class="topbar__badge">v6</span>
+      <div class="topbar__sep"></div>
+      <span class="topbar__title">Competencia</span>
+      <div class="topbar__spacer"></div>
+      <div class="topbar__actions">
+        <button class="btn btn--ghost btn--sm" id="btnReset" data-ic="refresh"><span>Empezar de cero</span></button>
+      </div>
+    </header>
+
+    <div class="v3" id="scroller">
+      <div class="v3__inner">
+
+        <!-- ============ INICIO ============ -->
+        <section id="home">
+          <div class="empty">
+            <div class="empty__badge"><span class="chip chip--teal" data-ic="competencia">Competencia</span></div>
+            <h1>Mirá a tu competencia y fijate dónde quedarías</h1>
+            <p class="empty__sub">Elegís a quién seguir, lo ordenamos en grupos con sus ventas y comparás tu publicación contra ellos. Sin publicar nada.</p>
+          </div>
+
+          <div class="promise">
+            <div class="pcard">
+              <div class="pcard__n">1</div>
+              <h3>Seguí publicaciones</h3>
+              <p>Elegí <b>hasta 10</b>. Ves cuánto venden, a qué precio y cómo envían.</p>
+            </div>
+            <div class="pcard">
+              <div class="pcard__n">2</div>
+              <h3>Las agrupamos</h3>
+              <p>Te las dejamos <b>ordenadas en grupos</b> con unidades, facturación y conversión.</p>
+            </div>
+            <div class="pcard">
+              <div class="pcard__n">3</div>
+              <h3>Comparate</h3>
+              <p>Ves <b>en qué puesto quedás, por qué</b> y a qué precio te conviene estar.</p>
+            </div>
+          </div>
+
+          <div style="text-align:center">
+            <button class="btn btn--primary" id="btnStart" data-ic="rocket" style="padding:13px 26px;font-size:15px"><span>Empezar</span></button>
+          </div>
+
+          <div class="saved hidden" id="savedWrap">
+            <div class="saved__h">
+              <h3>Mis grupos</h3>
+              <button class="btn btn--soft btn--sm" id="btnEdit" data-ic="edit"><span>Editar</span></button>
+            </div>
+            <div class="saved__list" id="savedList"></div>
+          </div>
+        </section>
+
+        <!-- ============ WIZARD ============ -->
+        <section id="wizard" hidden>
+          <div class="steps" id="steps">
+            <div class="steps__item" data-step="1"><div class="steps__dot">1</div><div class="steps__label">Seguir</div></div>
+            <div class="steps__line"></div>
+            <div class="steps__item" data-step="2"><div class="steps__dot">2</div><div class="steps__label">Grupos</div></div>
+            <div class="steps__line"></div>
+            <div class="steps__item" data-step="3"><div class="steps__dot">3</div><div class="steps__label">Tu publicación</div></div>
+            <div class="steps__line"></div>
+            <div class="steps__item" data-step="4"><div class="steps__dot">4</div><div class="steps__label">Resultado</div></div>
+          </div>
+
+          <!-- ---- Paso 1 ---- -->
+          <div class="pane" data-pane="1">
+            <div class="stephead">
+              <div class="stephead__k">Paso 1 de 3</div>
+              <h2>¿A quién querés seguir?</h2>
+              <p>Tocá las publicaciones que le compiten a la tuya. Podés elegir hasta 10.</p>
+            </div>
+            <div class="picker">
+              <div class="picker__search"><span data-ic="search"></span><input id="q" placeholder="Buscar por producto, marca o vendedor…" spellcheck="false"><span class="v5-counter" id="counter">0 de 10</span></div>
+              <div class="picker__list v5-tall" id="market"></div>
+            </div>
+            <p class="v6-fine" data-ic="clock"><span>Ventas de los últimos 30 días. Son aproximadas y llegan con 2 días de atraso.</span></p>
+          </div>
+
+          <!-- ---- Paso 2 ---- -->
+          <div class="pane" data-pane="2">
+            <div class="stephead">
+              <div class="stephead__k">Paso 2 de 3</div>
+              <h2>Te las dejamos agrupadas</h2>
+              <p>Un grupo junta las publicaciones que compiten por el mismo comprador. Revisalos y, si querés, cambiá algo.</p>
+            </div>
+            <div class="mpguide">
+              <div class="mpguide__ic" data-ic="sparkles"></div>
+              <div class="mpguide__body">
+                <div class="mpguide__t" id="groupWhy">Las separamos por tipo de producto</div>
+                <div class="mpguide__d">Podés cambiarle el nombre a cada grupo o pasar una publicación al otro con la flechita.</div>
+              </div>
+            </div>
+            <div class="v6-period">
+              <span>Período</span>
+              <div class="seg" id="periodSeg">
+                <button data-days="7">7 días</button><button data-days="30">30 días</button><button data-days="60">60 días</button>
+              </div>
+            </div>
+            <div class="opts opts--2" id="groups"></div>
+            <button class="v5-link" id="btnOneGroup"></button>
+          </div>
+
+          <!-- ---- Paso 3 ---- -->
+          <div class="pane" data-pane="3">
+            <div class="stephead">
+              <div class="stephead__k">Paso 3 de 3</div>
+              <h2>¿Con qué publicación te querés comparar?</h2>
+              <p>Es una prueba: no se publica ni se cambia nada en Mercado Libre.</p>
+            </div>
+            <div class="opts opts--2" id="modeOpts">
+              <button class="opt" data-mode="own">
+                <span class="opt__ic" data-ic="producto"></span>
+                <span class="opt__body">
+                  <span class="opt__title">Una que ya tengo</span>
+                  <span class="opt__desc">Elegila de tus publicaciones.</span>
+                </span>
+                <span class="opt__check" data-ic="check"></span>
+              </button>
+              <button class="opt" data-mode="new">
+                <span class="opt__ic" data-ic="sparkles"></span>
+                <span class="opt__body">
+                  <span class="opt__title">Una nueva</span>
+                  <span class="opt__desc">Algo que todavía no publicaste.</span>
+                </span>
+                <span class="opt__check" data-ic="check"></span>
+              </button>
+            </div>
+
+            <div class="picker hidden" id="ownPicker"></div>
+
+            <div class="field hidden" id="newTitleField">
+              <label class="field__label" for="newTitle">¿Cómo se llamaría?</label>
+              <input class="input" id="newTitle" maxlength="60" placeholder="Ej: Auriculares Bluetooth In-ear con micrófono" spellcheck="false">
+            </div>
+
+            <div class="v5-row2">
+              <div class="field">
+                <label class="field__label" for="price">Precio</label>
+                <div class="money-wrap"><input class="input input--money" id="price" inputmode="numeric"></div>
+                <div class="field__hint" id="priceHint"></div>
+              </div>
+              <div class="field">
+                <span class="field__label">Contra el grupo</span>
+                <div class="seg v5-seg" id="groupSeg"></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="cost">Costo por unidad <span class="v6-opt">opcional</span></label>
+              <div class="money-wrap"><input class="input input--money" id="cost" inputmode="numeric" placeholder="Lo que te cuesta el producto"></div>
+              <div class="field__hint">Con tu costo te decimos cuánto margen te queda. Si no lo sabés, dejalo vacío.</div>
+            </div>
+
+            <div class="addon" id="freeAddon" style="margin-top:14px">
+              <div class="addon__ic" data-ic="envios"></div>
+              <div class="addon__body">
+                <div class="addon__title">Envío gratis</div>
+                <div class="addon__desc" id="freeDesc"></div>
+              </div>
+              <button class="switch" id="freeSwitch" aria-label="Envío gratis"></button>
+            </div>
+          </div>
+
+          <!-- ---- Paso 4 ---- -->
+          <div class="pane" data-pane="4">
+            <div class="stephead">
+              <div class="stephead__k">Listo</div>
+              <h2>Así quedarías</h2>
+              <p>Te ubicamos dentro del grupo según lo que paga el comprador: precio, envío, Full y cuotas.</p>
+            </div>
+            <div class="summary">
+              <div class="summary__k">Tu publicación, en una frase</div>
+              <div class="summary__sentence" id="sumSentence"></div>
+              <div class="summary__grid" id="sumGrid"></div>
+            </div>
+
+            <div class="v6-card">
+              <div class="v6-card__h">Qué te deja en ese puesto</div>
+              <div id="why"></div>
+            </div>
+
+            <div class="v6-card">
+              <div class="v6-card__h">¿Y si…? <span class="v6-card__sub">Probá cambios y mirá cómo se mueve tu puesto</span></div>
+              <div class="v6-whatif">
+                <div class="v6-wi">
+                  <span class="v6-wi__k">Precio</span>
+                  <div class="v6-step">
+                    <button data-nudge="-1000" aria-label="Bajar $1.000">−</button>
+                    <div class="money-wrap"><input class="input input--money" id="wiPrice" inputmode="numeric"></div>
+                    <button data-nudge="1000" aria-label="Subir $1.000">+</button>
+                  </div>
+                </div>
+                <div class="v6-wi">
+                  <span class="v6-wi__k">Cuotas sin interés</span>
+                  <div class="seg" id="cuotasSeg"><button data-cuotas="0">No</button><button data-cuotas="3">3</button><button data-cuotas="6">6</button><button data-cuotas="12">12</button></div>
+                </div>
+                <label class="v6-wi v6-wi--sw"><span class="v6-wi__k">Envío gratis</span><button class="switch" data-wi="free" aria-label="Envío gratis"></button></label>
+                <label class="v6-wi v6-wi--sw"><span class="v6-wi__k">Full</span><button class="switch" data-wi="full" aria-label="Full"></button></label>
+              </div>
+              <button class="v5-link" id="btnUndo"></button>
+            </div>
+
+            <div class="v6-card" id="top3Card"></div>
+
+            <div class="v5-rankwrap">
+              <div class="v5-rankh">Ranking · <span id="rankName"></span></div>
+              <div class="picker" style="margin-top:8px"><div id="rank"></div></div>
+              <p class="v6-fine"><span>Ordenado por lo que paga el comprador. Ventas de los últimos 30 días, aproximadas.</span></p>
+            </div>
+          </div>
+
+          <div class="navbar">
+            <button class="btn btn--ghost" id="btnBack" data-ic="undo"><span>Atrás</span></button>
+            <div class="field-error" id="navError"><span data-ic="alert"></span><span id="navErrorTxt"></span></div>
+            <div class="navbar__spacer"></div>
+            <button class="btn btn--primary" id="btnNext"><span>Siguiente</span></button>
+            <button class="btn btn--teal hidden" id="btnSave" data-ic="check"><span>Guardar grupos</span></button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Precio automático: confirmación de prueba -->
+<div class="modal" id="autoModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__card v6-modal" role="dialog" aria-modal="true" aria-labelledby="autoTitle">
+    <div class="v6-modal__h">
+      <span class="v6-modal__ic" data-ic="bolt"></span>
+      <div>
+        <div class="modal__title" id="autoTitle">Precio automático contra este grupo</div>
+        <div class="v6-modal__sub">Lo armamos con lo que ya sabemos. Revisalo y confirmá.</div>
+      </div>
+    </div>
+    <div class="v6-rule">
+      <div class="v6-rule__row"><span>Publicación</span><b id="ruleItem"></b></div>
+      <div class="v6-rule__row"><span>Rivales de referencia</span><b id="ruleRivals"></b></div>
+      <div class="v6-rule__row v6-rule__row--col"><span>Quedar más barato que</span>
+        <div class="seg" id="ruleRef"><button data-ref="avg">El promedio</button><button data-ref="min">El más barato</button></div>
+      </div>
+      <div class="v6-rule__row"><span>Precio mínimo (piso)</span><b id="ruleFloor"></b></div>
+      <div class="v6-rule__row"><span>Precio máximo</span><b id="ruleCeil"></b></div>
+      <div class="v6-rule__today" id="ruleToday"></div>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" data-close>Cancelar</button>
+      <button class="btn btn--primary" id="ruleOk" data-ic="check"><span>Activar (prueba)</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="js/icons.js?v=14"></script>
+<script src="js/v6.js?v=1"></script>
+</body>
+</html>

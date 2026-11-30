@@ -61,6 +61,7 @@ ROADMAP); si se hace, conservar `blocks.js`/`strategies.js`/`simulate.js` casi t
 index.html            Shell de la app COMPLETA (editor de bloques como pantalla principal).
 v2.html               ★ Shell de la app SIMPLIFICADA "asistente-first" (ver más abajo).
 v3.html / v5.html     v3 = wizard Lite de repricing · v5 = Competencia: grupos + publicación de prueba.
+v6.html               Competencia v6: v5 + datos de "Seguir publicaciones", puesto explicado, ¿y si…?, top 3 con margen.
 r8t-app.html          Copia SIN <html>/<head>/<body> para publicar como Artifact de Claude.
                       ⚠ Mantener su <body> sincronizado con index.html (o consolidar).
 assets/
@@ -173,6 +174,41 @@ usuario pueda elegir **una publicación propia o una nueva (no publicada)** para
   con tu fila resaltada. "Guardar grupos" vuelve al inicio.
 - **Archivos:** `v5.html`, `js/v5.js`, `styles/v5.css` (+ `styles/v3.css`). Estado en
   `localStorage` `r8t.v5c`.
+
+## v6.html — Competencia con los datos de "Seguir publicaciones"
+
+La v5 + lo que ya muestra **"Seguir publicaciones" de Real Trends** (`app.real-trends.com/u/0/follow_listings/`),
+sin cambiar el formato: **mismo wizard de 4 pasos, pre-armado**, sin puntajes ni gamificación.
+
+> Qué toma de Real Trends: el **Resumen del grupo** (unidades vendidas, facturación, precio promedio,
+> conversión + reparto de catálogo, tipo de publicación y tipo de envío) con **filtro de período**, y por
+> publicación las etiquetas de la tabla (Clásica/Premium, Full, Envío gratis, Catálogo), vendedor, unidades
+> y conversión. Los datos de RT son aproximados y llegan con **2 días de atraso** (se aclara en la UI).
+> De **Precios automáticos** toma la regla: hasta 20 rivales de referencia, más barato que el promedio o
+> el mínimo, y un rango de precio mínimo / máximo.
+
+- **1 · Seguir:** como v5, pero cada fila muestra ventas, conversión y etiquetas.
+- **2 · Grupos:** cada grupo trae su resumen (4 datos + "Envío gratis 4 de 6 · Full 2 de 6…"). Selector
+  de período 7 / 30 / 60 días (escala las ventas). Renombrar / mover / un solo grupo: igual que v5.
+- **3 · Tu publicación:** como v5 + **costo opcional** (viene cargado si es una tuya). Full y cuotas se
+  toman de tu publicación (o arrancan apagados si es nueva) y se prueban en el paso 4.
+- **4 · Resultado:**
+  - **Puesto según lo que paga el comprador** (`buyerPrice`): precio + envío si no es gratis, menos lo
+    que "valen" Full y las cuotas. Ranking ordenado igual.
+  - **Qué te deja en ese puesto:** precio vs. promedio, envío gratis, Full y cuotas contra el grupo, cada
+    uno con *A favor / En contra / Parejo*.
+  - **¿Y si…?:** precio (±$1.000), cuotas, envío gratis y Full recalculan en el momento; "Volver a lo
+    original" restaura cómo llegó del paso 3 (`S.base`).
+  - **Precio para el top 3** (`top3Price`) y el **margen** que te queda (`margin`). Si no hay costo, lo
+    pide ahí mismo. Si perdés plata lo dice claro y sugiere sumar envío gratis/Full antes de bajar.
+  - **Activar precio automático contra este grupo:** modal de confirmación (referencia promedio/mínimo,
+    piso según tu costo con 10 % de margen, techo = el más caro del grupo, y en cuánto quedaría hoy).
+    **Es de prueba**: guarda la regla en el estado y la muestra en "Mis grupos"; no ejecuta nada. Sólo
+    para publicaciones propias (una nueva dice "Disponible cuando la publiques").
+- **Constantes del modelo** arriba de `js/v6.js` (envío ≈ $5.999, Full 4 %, cuotas, comisión 14 % +
+  costo de cuotas). Son valores de ejemplo: reemplazar con la API de ML/RT cuando haya backend.
+- **Archivos:** `v6.html`, `js/v6.js`, `styles/v6.css` (+ `styles/v3.css` y `styles/v5.css`). Estado en
+  `localStorage` `r8t.v6c`. Ojo: `app.css` también define `.modal`; v6.css lo resetea para `#autoModal`.
 
 ## Diseño = Real Trends (NO cambiar sin motivo)
 
