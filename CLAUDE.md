@@ -210,6 +210,19 @@ sin cambiar el formato: **mismo wizard de 4 pasos, pre-armado**, sin puntajes ni
 - **Archivos:** `v6.html`, `js/v6.js`, `styles/v6.css` (+ `styles/v3.css` y `styles/v5.css`). Estado en
   `localStorage` `r8t.v6c`. Ojo: `app.css` también define `.modal`; v6.css lo resetea para `#autoModal`.
 
+## v7.html — Competencia con más puntos de comparación
+
+Pedido de Ari: "poca información a la hora de compararse"; mirar lo que Real Trends ya muestra en
+**Competencia** y **Seguir publicaciones** y sumar valor con data masticada. Mismo wizard de 4 pasos que v6.
+
+- **2 · Grupos:** + **Visitas**, **variación vs. período anterior** (▲/▼) en unidades y facturación,
+  **precio del que más vende** vs. el promedio, **Flex**, y por publicación el **% del grupo** con barra.
+  Selector **Comparar por Unidades / Facturación** y botón **Exportar** (CSV). `PREV` = ventas del período anterior (ejemplo).
+- **4 · Resultado:** + **Cuánto te tocaría vender** (`estimate`: reparte las ventas del grupo según el puesto,
+  peso 1/puesto^1.1; muestra ventas, facturación y ganancia mensual con tu precio vs. el del top 3, y dice si bajar conviene)
+  + **Quién se lleva las ventas** (líder del grupo, qué tiene que vos no, vendedores del grupo con reputación).
+- **Archivos:** `v7.html`, `js/v7.js`, `styles/v7.css` (+ v3/v5/v6 css). Estado en `localStorage` `r8t.v7c`.
+
 ## Diseño = Real Trends (NO cambiar sin motivo)
 
 Colores extraídos del sitio real (`real-trends.com`). Están en `styles/theme.css`:
