@@ -210,18 +210,26 @@ sin cambiar el formato: **mismo wizard de 4 pasos, pre-armado**, sin puntajes ni
 - **Archivos:** `v6.html`, `js/v6.js`, `styles/v6.css` (+ `styles/v3.css` y `styles/v5.css`). Estado en
   `localStorage` `r8t.v6c`. Ojo: `app.css` también define `.modal`; v6.css lo resetea para `#autoModal`.
 
-## v7.html — Competencia con más puntos de comparación
+## v7.html — "Seguir publicaciones" con la apariencia de Real Trends + "Compararme"
 
 Pedido de Ari: "poca información a la hora de compararse"; mirar lo que Real Trends ya muestra en
-**Competencia** y **Seguir publicaciones** y sumar valor con data masticada. Mismo wizard de 4 pasos que v6.
+**Competencia** y **Seguir publicaciones** y sumar valor con data masticada. Feedback de Theo: la v7 inicial no
+dejaba claro cómo entrar a los grupos → se rehízo **como la web real**: lista → "Ver grupo" → detalle.
 
-- **2 · Grupos:** + **Visitas**, **variación vs. período anterior** (▲/▼) en unidades y facturación,
-  **precio del que más vende** vs. el promedio, **Flex**, y por publicación el **% del grupo** con barra.
-  Selector **Comparar por Unidades / Facturación** y botón **Exportar** (CSV). `PREV` = ventas del período anterior (ejemplo).
-- **4 · Resultado:** + **Cuánto te tocaría vender** (`estimate`: reparte las ventas del grupo según el puesto,
-  peso 1/puesto^1.1; muestra ventas, facturación y ganancia mensual con tu precio vs. el del top 3, y dice si bajar conviene)
-  + **Quién se lleva las ventas** (líder del grupo, qué tiene que vos no, vendedores del grupo con reputación).
-- **Archivos:** `v7.html`, `js/v7.js`, `styles/v7.css` (+ v3/v5/v6 css). Estado en `localStorage` `r8t.v7c`.
+- **Autónoma:** `v7.html` + `js/v7.js` + `styles/v7.css` (+ `icons.js`). NO carga theme/app/v3/v5/v6. Estado en `localStorage` `r8t.v7c`.
+- **Lista (Mis grupos):** 3 pasos explicados arriba (armá un grupo · entrá con «Ver grupo» · compará), grupos con sus números y
+  botón **Ver grupo**, **Crear/Editar grupo** (modal con buscador, tope 10 y sugerencia «Separar por tipo»), buscador con
+  «Agregar a un grupo», y **Competidores en seguimiento** (vendedores con termómetro de reputación).
+- **Detalle · Resumen del grupo:** igual que RT (KPIs, Catálogo / Tipo de publicación / Tipo de envío con barras) +
+  variación ▲/▼ vs. período anterior, **Comparación de ventas** por día (unidades o facturación, tildes de la tabla
+  controlan el gráfico), tabla (Unidades, % Un. Vend., Facturación, % Fact., Precio promedio, Visitas, Conversión),
+  menú ⋮ (pasar de grupo / dejar de seguir) y **Exportar** CSV.
+- **Detalle · Compararme (NUEVO):** panel con tu publicación (una que ya tenés o una nueva, precio, costo, cuotas,
+  envío gratis, Full — todo editable y recalcula en vivo) + resultados: *Así quedarías*, *Qué te deja en ese puesto*,
+  *Cuánto te tocaría vender* (`estimate`: reparte las ventas del grupo según el puesto, peso 1/puesto^1.1; ventas,
+  facturación y ganancia por mes con tu precio vs. el del top 3), *Precio para el top 3* (+ precio automático de prueba),
+  *Quién se lleva las ventas* y *Ranking*.
+- Datos de ejemplo (`MARKET`, `MINE`, `PREV`) y constantes del modelo arriba de `js/v7.js`.
 
 ## Diseño = Real Trends (NO cambiar sin motivo)
 
