@@ -10,13 +10,13 @@
          precio automático de prueba.
 
    Los números son ejemplos y aproximaciones didácticas (ver CONSTANTES). No se cambia nada
-   en Mercado Libre. Autónomo: icons.js + styles/v7.css. Estado en localStorage "r8t.v7c".
+   en Mercado Libre. Autónomo: icons.js + styles/v7.css. Estado en localStorage "r8t.v7d".
    ============================================================ */
 (function () {
   'use strict';
 
   const MAX_FOLLOW = 10;
-  const LS_KEY = 'r8t.v7c';
+  const LS_KEY = 'r8t.v7d';
 
   /* ---------- Constantes del modelo (aproximadas, de ejemplo) ---------- */
   const ENVIO = 5999;                                   // lo que paga el comprador si no hay envío gratis (y lo que te cuesta darlo gratis)

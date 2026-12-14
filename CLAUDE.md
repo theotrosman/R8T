@@ -216,7 +216,7 @@ Pedido de Ari: "poca información a la hora de compararse"; mirar lo que Real Tr
 **Competencia** y **Seguir publicaciones** y sumar valor con data masticada. Feedback de Theo: la v7 inicial no
 dejaba claro cómo entrar a los grupos → se rehízo **como la web real**: lista → "Ver grupo" → detalle.
 
-- **Autónoma:** `v7.html` + `js/v7.js` + `styles/v7.css` (+ `icons.js`). NO carga theme/app/v3/v5/v6. Estado en `localStorage` `r8t.v7c`.
+- **Autónoma:** `v7.html` + `js/v7.js` + `styles/v7.css` (+ `icons.js`). NO carga theme/app/v3/v5/v6. Estado en `localStorage` `r8t.v7d`.
 - **Lista (Mis grupos):** 3 pasos explicados arriba (armá un grupo · entrá con «Ver grupo» · compará), grupos con sus números y
   botón **Ver grupo**, **Crear/Editar grupo** (modal con buscador, tope 10 y sugerencia «Separar por tipo»), buscador con
   «Agregar a un grupo», y **Competidores en seguimiento** (vendedores con termómetro de reputación).
