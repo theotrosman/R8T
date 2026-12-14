@@ -463,7 +463,7 @@
       <div class="v7-lead">${thumb(lead)}<span class="v7-lead__main"><span class="v7-lead__t">${esc(lead.title)}</span>
         <span class="v7-lead__m">${esc(lead.seller)} · ${pct(sh(lead), 0)} de las ventas · ${num(lead.units * S.days / 30)} vendidas</span>${tags(lead, { cuotas: true })}</span><span class="v7-lead__p">${money(lead.price)}</span></div>`;
     h += gaps.length
-      ? verdict('eq', `<b>El que más vende ${gaps.length > 1 ? 'tiene' : 'tiene'} ventajas sobre vos:</b> ${gaps.join(', ')}.`)
+      ? verdict('eq', `<b>El que más vende tiene ventajas sobre vos:</b> ${gaps.join(', ')}.`)
       : verdict('fav', `<b>Ya ofrecés lo mismo o más que el que más vende.</b> Lo que lo separa de vos es el puesto y el tiempo en el mercado.`);
     h += `<div class="v7-sellers"><div class="v7-sellers__k">Vendedores del grupo</div>` + sl.map(o => `<div class="v7-seller">
         <span class="v7-seller__n">${esc(o.seller)}</span><span class="v7-seller__m">${o.n} publicaci${o.n === 1 ? 'ón' : 'ones'} · ${esc(o.rep)}</span>
@@ -496,6 +496,8 @@
         h += verdict('con', `<b>No te conviene.</b> A ${money(p3)} perderías ${money(-m3.m)} por unidad.${!r.m.free || !r.m.full ? ' Antes de bajar, probá sumar ' + (!r.m.free ? 'envío gratis' : 'Full') + ': te sube el puesto sin tocar el precio.' : ''}`);
       } else if (m3.pct < 0.1) {
         h += verdict('eq', `<b>Ojo, te queda poco.</b> A ${money(p3)} ${line(m3)}. Hoy, con ${money(S.price)}, ${line(now)}.`);
+      } else if (estimate(p3).profit < estimate(S.price).profit) {
+        h += verdict('eq', `<b>Te queda buen margen, pero ganás menos en total.</b> A ${money(p3)} ${line(m3)} (hoy ${line(now)}), pero vendiendo más ganarías ${money(estimate(S.price).profit - estimate(p3).profit)} menos por mes. Mirá «Cuánto te tocaría vender».`);
       } else {
         h += verdict('fav', `<b>Te conviene.</b> A ${money(p3)} ${line(m3)}. Hoy, con ${money(S.price)}, ${line(now)}.`);
       }
